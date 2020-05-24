@@ -1,0 +1,3 @@
+Welcome to the Shabad OS Wiki. This is a shared docs location for the various repos under our organization on GitHub. The wiki is intended for contributors, project managers, and admins of the Shabad OS repos.
+
+If looking for more information, please see our https://github.com/ShabadOS/.github/blob/master/SUPPORT.md[support] page.
