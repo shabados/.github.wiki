@@ -63,12 +63,10 @@ Issue tracking is the heart of project management. From this standpoint, the mos
 |===
 |Role
 |Status
-|Column
 |Description
 
 |PM
 |`Hold` + `no:assignee`
-|Backlog
 |PM doesn't want to evaluate
 
 |PM
