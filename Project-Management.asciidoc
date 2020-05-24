@@ -3,7 +3,8 @@
 :numbered:
 :max-width: 900px
 :icons: font
-:toc: preamble
+:toc: macro
+:toc-title: Contents
 :toclevels: 4
 ifdef::env-github,env-browser[:outfilesuffix: .asciidoc]
 ifdef::env-github[]
@@ -15,6 +16,8 @@ ifdef::env-github[]
 endif::[]
 
 Thank you for your interest in project management. This document is primarily intended for two audiences: (1) developers seeking to understand the planning of Shabad OS projects, and (2) future maintainers seeking to help initiate, execute, and control the work of Shabad OS projects. The second group includes triage and administrative roles.
+
+toc::[id="toc"]
 
 ## Roadmap
 
