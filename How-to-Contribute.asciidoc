@@ -86,9 +86,9 @@ Branches should be named after the issue they are resolving in the format of `is
 
 See the following GitHub docs for additional guidance:
 
-* [Overview of collaborative development models](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-collaborative-development-models)
-* [Configuring a remote for a fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork)
-* [Sync a fork of a repository to keep it up-to-date with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork)
+* https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-collaborative-development-models[Overview of collaborative development models]
+* https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork[Configuring a remote for a fork]
+* https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork[Sync a fork of a repository to keep it up-to-date with the upstream repository]
 
 ### Pull Requests
 
@@ -127,13 +127,13 @@ In addition to linting, code will automatically be checked by GitHub Actions for
 
 Our git commit messages consist of three sections separated by blank lines in the following format:
 
-````
+```
 <type>(<scope>): <subject>
 
 <body>
 
 <footer>
-````
+```
 
 * Type and subject is mandatory. Scope is optionally added in parentheses. See one of our repo's commit history for examples.
 * Use the footer to reference GitHub issues, e.g. `Close #128` or `Related #128`. We use this for tracking issues.
@@ -190,17 +190,17 @@ When reverting single commits, modify the header of the commit being reverted by
 
 *Example commit with SHA abc123*
 
-````
+```
 docs: add contributing guidelines
-````
+```
 
 *Example of reverting commit with SHA abc123*
 
-````
+```
 revert: docs: add contributing guidelines
 
 Reverting commit abc123.
-````
+```
 
 ## Thank you!
 
