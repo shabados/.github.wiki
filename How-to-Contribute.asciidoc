@@ -1,27 +1,42 @@
-# Contributing to Shabad OS
+:idprefix:
+:hide-uri-scheme:
+:numbered:
+:max-width: 900px
+:icons: font
+:toc: macro
+:toc-title: Contents
+:toclevels: 4
+ifdef::env-github,env-browser[:outfilesuffix: .asciidoc]
+ifdef::env-github[]
+:note-caption: :information_source:
+:tip-caption: :bulb:
+:important-caption: :fire:
+:caution-caption: :warning:
+:warning-caption: :no_entry:
+endif::[]
 
-Thank you for your interest in participating! This document caters to developers or programmers that wish to write code and directly contribute to the source code of Shabad OS. See [Feedback](#feedback) for non-developer contributors.
+Thank you for your interest in participating! This document caters to developers or programmers that wish to write code and directly contribute to the source code of Shabad OS. See <<Feedback>> for non-developer contributors.
 
-Most of the contributing model for Shabad OS is shared. A few repo-specific topics of note include: Prerequisites, Issue Tracking, and Scope definitions. These repo-specific topics should be referenced on a repo level, not the org level.
+Most of the contributing model for Shabad OS is shared. A few repo-specific topics of note include: Getting Started / Prerequisites and Scope definitions. These repo-specific topics should be referenced on a repo level, and not on the org level.
+
+toc::[id="toc"]
 
 ## Feedback
 
 There are many ways for people to contribute, beyond writing code or programming:
 
-* Ask a question via [Slack](https://chat.shabados.com)
+* Ask a question via https://chat.shabados.com[Slack]
 * Request a new feature or report unexpected bugs by filing an issue
 * Upvote popular feature requests using the thumbs-up/+1 reaction on the first post of an issue
-* Follow [@shabad_os on Instagram](https://www.instagram.com/shabad_os/) and [@shabad_os on Twitter](https://www.twitter.com/shabad_os/) and let us know what you think!
+* Follow https://www.instagram.com/shabad_os/[@shabad_os on Instagram] and https://www.twitter.com/shabad_os/[@shabad_os on Twitter] and let us know what you think!
 
 ## Prerequisites
 
-If you wish to better understand how Shabad OS works or want to debug an issue: get the source, build it, and run it locally.
-
-This will vary from repo to repo. See the CONTRIBUTING doc in the repo for prerequisites.
+If you wish to better understand how Shabad OS works or want to debug an issue: get the source, build it, and run it locally. See the contributing doc of the repo for instructions.
 
 ## Workflow
 
-We follow a _fork and pull model_. Our basic workflow of development is to choose an issue to work on, create a personal branch off `dev`, and submit a pull request.
+The general workflow of development (or Git Flow) is to <<Issues,choose an issue>> to work on, <<Branches,create a feature branch>>, and <<Pull Requests,submit a pull request>>.
 
 ### Issues
 
@@ -35,7 +50,7 @@ There should be a pinned issue tracker in each repo with helpful queries. These 
 
 There are a few labels worth noting:
 
-* _Effort: 0-109_ - The perceived/estimated "points" of effort to resolve the issue (points = hours)
+* _Effort: 0-109_ - The perceived/estimated "points" of effort to resolve the issue
 * _Impact: {Low, Avg, High, Crit}_ - The perceived percentage of users the issue affects
 * _Status: 3hard5me_ - Issues the assignee needs help to resolve
 
@@ -51,7 +66,7 @@ The `master` branch is used for stable releases. The `dev` branch is used for ne
 
 > Keep your personal branches separate from each other. Sync your personal branch with upstream `dev` using rebase.
 
-````
+```
 # Replace {repo} with the repo name
 git remote add upstream https://github.com/ShabadOS/{repo}.git
 
@@ -61,11 +76,13 @@ git checkout your-personal-branch
 # Sync your personal branch with upstream dev
 git fetch upstream
 git rebase upstream/dev
-````
+
+# You may have to force push, if syncing after pushing to remote
+```
 
 Even if you have push rights on the `ShabadOS/{repo}` repository, you should create a personal fork. This keeps the main repository clean and your personal workflow out of sight.
 
-Branches should be named after the issue they are resolving in the format of `issue-<issue_number>(-<hyphenated_description>)` (e.g. `issue-128` for quick fixes or `issue-128-fix-readme-typos` for preferred readability). If there is no issue related to the work being done, then create an issue for tracking purposes.
+Branches should be named after the issue they are resolving in the format of `issue-<issue_number>` (e.g. `issue-128`). If there is no issue related to the work being done, then create an issue for tracking purposes.
 
 See the following GitHub docs for additional guidance:
 
@@ -75,7 +92,7 @@ See the following GitHub docs for additional guidance:
 
 ### Pull Requests
 
-To enable quick code reviews, create one pull request per issue. Avoid resolving multiple issues in one PR unless they share a root cause. Be sure to follow the [Coding Guidelines](#coding-guidelines) and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible. The pull requests summary should include changes, tests done, visual before and after, time taken to resolve, and linked issues whenever possible.
+To enable quick code reviews, create one pull request per issue. Avoid resolving multiple issues in one PR unless they share a root cause. Be sure to follow the <<Coding Guidelines>> and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible. The pull requests summary should include changes, tests done, visual before and after, time taken to resolve, and linked issues whenever possible. If the PR is to be squashed on merge, then title the PR in the same format as <<Commit Messages>>.
 
 ## Coding Guidelines
 
@@ -92,17 +109,17 @@ We use spaces, not tabs.
 
 ### Comments
 
-Use [JSDoc](https://jsdoc.app/index.html) style comments for `functions`, `interfaces`, `enums`, and `classes`
+Use https://jsdoc.app/index.html[JSDoc] style comments for `functions`, `interfaces`, `enums`, and `classes`
 
 ### Style
 
-Our style guide is very similar to [Airbnb's Javascript Style Guide](https://github.com/airbnb/javascript), apart from a few minor modifications. Notably, spaces should be included inside parentheses and brackets.
+Our style guide is very similar to https://github.com/airbnb/javascript[Airbnb's Javascript Style Guide], apart from a few minor modifications. Notably, spaces should be included inside parentheses and brackets.
 
 ### Linting
 
-Many of our repos contain an [ESLint](https://eslint.org/) configuration file. You can run ESLint on any file or directory by running `npx eslint yourfile.js` in a terminal or command prompt.
+Many of our repos contain an https://eslint.org/[ESLint] configuration file. You can run ESLint on any file or directory by running `npx eslint yourfile.js` in a terminal or command prompt.
 
-It is recommended to [integrate ESLint](https://eslint.org/docs/user-guide/integrations) with your editor so you can receive linter suggestions as you type. We recommend [VSCode's ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint).
+It is recommended to https://eslint.org/docs/user-guide/[integrate ESLint] with your editor so you can receive linter suggestions as you type. We recommend https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-[VSCode's ESLint extension].
 
 In addition to linting, code will automatically be checked by GitHub Actions for style.
 
@@ -118,8 +135,8 @@ Our git commit messages consist of three sections separated by blank lines in th
 <footer>
 ````
 
-* Type and subject is mandatory. Scope is optionally added in parentheses. See our [commit history](https://github.com/ShabadOS/{repo}/commits/dev) for examples.
-* Use the footer to reference breaking changes and github issues, e.g. `Close #128` or `Related #128`. We use this for automating builds and tracking issues.
+* Type and subject is mandatory. Scope is optionally added in parentheses. See one of our repo's commit history for examples.
+* Use the footer to reference GitHub issues, e.g. `Close #128` or `Related #128`. We use this for tracking issues.
 
 #### Type
 
@@ -145,7 +162,7 @@ And, the last type:
 
 #### Scope
 
-Scopes are defined per repo to help a person reading the changelog. Scopes can be empty for broad changes involving `style`, `test`, and `refactor` (e.g. style: add missing semicolons) and for `docs` changes (e.g. docs: fix typo in tutorial).
+Scopes are defined per repo to help a person reading the changelog. Scopes can be empty for broad changes involving `style`, `test`, and `refactor` (e.g. style: add missing semicolons). Never add a scope to type `docs` commits (e.g. docs: fix typo in tutorial).
 
 #### Subject
 
@@ -164,8 +181,6 @@ Focus on using the body to explain _why_ you made the changes. Explain how it wo
 If the subject is the command, then the body is the purpose.
 
 #### Footer
-
-If your commit introduces a major breaking change (one that requires a [major version jump](https://semver.org/)), then end the footer with `BREAKING CHANGE`.
 
 If your commit relates to a GitHub issue, then use the footer to link it (e.g. "Related #128"). If your commit would close a GitHub issue when merged, then use the footer to automate it (e.g. "Close #128"). One commit should almost never reference multiple issues, but if need be the commands can be comma-separated (e.g. "Close #128, Close #64, Related #32").
 
