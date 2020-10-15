@@ -62,11 +62,14 @@ IMPORTANT: To avoid multiple pull requests resolving the same issue, let others 
 
 ### Branches
 
-The `master` branch is used for stable releases. The `dev` branch is used for next releases / prereleases and serves as the main branch for development. Shabad OS follows a _fork and pull model_. Developers should fork the `dev` branch to their personal repository. Developers can create branches off this personal `dev` branch and work on them. Branches should be short-lived and should relate to a single issue from the repo. Avoid updating branches with other branches. Sync your personal branch with upstream dev with a rebase before submitting a PR.
+The `main` branch is used for stable releases. The `dev` branch is used for next releases / prereleases and serves as the primary branch of development. Shabad OS follows a _fork and pull model_. Developers should fork the `dev` branch to their personal repository. Developers can create branches off this personal `dev` branch and work on them. Branches should be short-lived and should relate to a single issue from the repo. Avoid updating branches with other branches. Sync your personal branch with upstream dev with a rebase before submitting a PR.
 
 > Keep your personal branches separate from each other. Sync your personal branch with upstream `dev` using rebase.
 
+*PROTIP* If using the `gh` cli tool from GitHub to clone your forked repo, you will automatically have origin and upstream defined correctly.
+
 ```
+# Only add upstream if you are not using the gh command to clone your forked repo
 # Replace {repo} with the repo name
 git remote add upstream https://github.com/ShabadOS/{repo}.git
 
@@ -77,12 +80,17 @@ git checkout your-personal-branch
 git fetch upstream
 git rebase upstream/dev
 
-# You may have to force push, if syncing after pushing to remote
+# You may have to force push, if syncing after pushing to remote.
+# If you force push to a shared branch (any branch that is open in PR)
+# then you will cause problems for others working on that branch.
+# Use merge instead for shared branches / PR branches.
 ```
 
-Even if you have push rights on the `ShabadOS/{repo}` repository, you should create a personal fork. This keeps the main repository clean and your personal workflow out of sight.
+Even if you have push rights on the upstream repository, you should create a personal fork. This keeps the Shabad OS repository clean and your personal workflow out of sight.
 
-Branches should be named after the issue they are resolving in the format of `issue-<issue_number>` (e.g. `issue-128`). If there is no issue related to the work being done, then create an issue for tracking purposes.
+Branches should be named after the issue they are resolving in the format of `username/issue<issue_number>` (e.g. issue 128 for user bhajneet would be `bhajneet/issue128`). This is how branches will be named if using the recommended VS Code extension: link:https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github[GitHub Pull Requests and Issues].
+
+*PROTIP* If there is no issue related to the work being done, then create an issue for tracking purposes.
 
 See the following GitHub docs for additional guidance:
 
