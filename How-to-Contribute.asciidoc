@@ -78,7 +78,7 @@ git checkout your-personal-branch
 
 # Sync your personal branch with upstream dev
 git fetch upstream
-git merge upstream dev
+git merge upstream/dev
 
 # Avoid force pushing to shared branches (any branch that is open in PR)
 ```
