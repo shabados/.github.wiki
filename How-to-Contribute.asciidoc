@@ -167,7 +167,12 @@ And, the last type:
 
 #### Scope
 
-Scopes are defined per repo to help a person reading the changelog. Scopes can be empty for broad changes involving `style`, `test`, and `refactor` (e.g. style: add missing semicolons). Never add a scope to type `docs` commits (e.g. docs: fix typo in tutorial).
+Most types should have a scopes, as defined by the repo. See the `CONTRIBUTING.md` file in a project repo for scopes.
+
+Some types do not require scopes:
+
+- `style`, `test`, and `refactor` changes to multiple scopes (e.g. `style: add missing semicolons`).
+- `docs` changes (e.g. `docs: fix typo in readme`).
 
 #### Subject
 
