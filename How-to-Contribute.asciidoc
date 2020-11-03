@@ -97,7 +97,9 @@ See the following GitHub docs for additional guidance:
 
 ### Pull Requests
 
-To enable quick code reviews, create one pull request per issue. Avoid resolving multiple issues in one PR unless they share a root cause. Be sure to follow the <<Coding Guidelines>> and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible. The pull requests summary should include changes, tests done, visual before and after, time taken to resolve, and linked issues whenever possible. PRs are to be squashed on merge, so try to title the PR in the same format as the first line of <<Commit Messages>>.
+To enable quick code reviews, create one pull request per issue. Avoid resolving multiple issues in one PR unless they share a root cause. Be sure to follow the <<Coding Guidelines>> and keep code changes as small as possible. Avoid pure formatting changes to code that has not been modified otherwise. Pull requests should contain tests whenever possible. The pull requests summary should include changes, tests done, visual before and after, time taken to resolve, and linked issues whenever possible.
+
+**PROTIP**: Pull Requests are squashed on merge, so title the PR as if it were a single commit according to the first line of <<Commit Messages>>.
 
 ## Coding Guidelines
 
