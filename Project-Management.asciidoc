@@ -118,18 +118,21 @@ Maintainers, Admins, and Owners of Shabad OS are responsible for handling pull r
 
 We should have no more than two builds for end users:
 
-- https://github.com/ShabadOS/desktop/releases[Prerelease / Next Release] - triggered on each PR / commit to dev branch by a project member.
-- https://github.com/ShabadOS/desktop/releases/latest[(Stable) Release] - built on merging to master branch, versioning based on commit history
+- https://github.com/ShabadOS/desktop/releases[Next] - triggered on each PR / commit to main branch.
+- https://github.com/ShabadOS/desktop/releases/latest[Latest] - built on manual workflow run of main branch, versioning based on commit history
 
-When merging into `dev`, CI will:
+When merging a PR into `main`, CI will:
 
-* Read commit history after latest `master`
-* Choose either a SemVer or prerelease bump (e.g. `2.5.0-prerelease.1` => `2.6.0-prerelease.1` or `2.5.0-prerelease.2`)
-* Build and publish to GitHub releases
+* Read commit history after latest `tag`
+* Choose either a SemVer or next bump (e.g. `2.5.0-next.1` => `2.6.0-next.1` or `2.5.0-next.2`)
+* Update changelog file
+* Build and publish to GitHub the next release
 
-When merging into `master`, CI will:
+When manually releasing latest off `main`, the workflow named `release`:
 
-* Remove any prerelease components (e.g. `2.5.0-prerelease.1` => `2.5.0`)
+* Update next release to semver of release in changelog header
+* Push updated release notes: rename next release folder as SemVer of release, create new folder for next release
+* Remove any next components (e.g. `2.5.0-next.1` => `2.5.0`)
 * Build and publish to GitHub releases
 
 .How CI chooses SemVer bump
