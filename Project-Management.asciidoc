@@ -121,7 +121,7 @@ We should have no more than two builds for end users:
 - https://github.com/ShabadOS/desktop/releases[Next] - triggered on each PR / commit to main branch.
 - https://github.com/ShabadOS/desktop/releases/latest[Latest] - built on manual workflow run of main branch, versioning based on commit history
 
-When merging a PR into `main`, CI will:
+When merging a PR into `main`, provided that the PR does not have a `skip-next-release` tag, CI will:
 
 * Read commit history after latest `tag`
 * Choose either a SemVer or next bump (e.g. `2.5.0-next.1` => `2.6.0-next.1` or `2.5.0-next.2`)
