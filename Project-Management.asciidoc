@@ -121,19 +121,27 @@ We should have no more than two builds for end users:
 - https://github.com/ShabadOS/desktop/releases[Next] - triggered on each PR / commit to main branch.
 - https://github.com/ShabadOS/desktop/releases/latest[Latest] - built on manual workflow run of main branch, versioning based on commit history
 
-When merging a PR into `main`, provided that the PR does not have a `skip-next-release` tag, CI will:
+#### Next releases
+When merging a PR into `main` and the PR has a `release:next` label, CI will:
 
 * Read commit history after latest `tag`
 * Choose either a SemVer or next bump (e.g. `2.5.0-next.1` => `2.6.0-next.1` or `2.5.0-next.2`)
 * Update changelog file
 * Build and publish to GitHub the next release
+* Leave a release comment on the PR
 
-When manually releasing latest off `main`, the workflow named `release`:
+The flow can also be manually run.
+
+#### Latest releases
+When merging a PR into `main` and the PR has a `release:latest` label, CI will:
 
 * Update next release to semver of release in changelog header
 * Push updated release notes: rename next release folder as SemVer of release, create new folder for next release
 * Remove any next components (e.g. `2.5.0-next.1` => `2.5.0`)
 * Build and publish to GitHub releases
+* Leave a release comment on the PR
+
+The flow can also be manually run.
 
 .How CI chooses SemVer bump
 [cols=2*] 
